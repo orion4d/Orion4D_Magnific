@@ -1,0 +1,66 @@
+﻿ORION4D MAGNIFIC  •  PREMIER DÉMARRAGE
+
+1. Extrais toute l’archive dans un dossier accessible en écriture, par exemple D:\Orion.
+2. Double-clique sur Orion4D_Magnific.exe. Si la bibliothèque est vide, l’assistant s’ouvre.
+3. Déjà des modèles ? Choisis « Changer de dossier… » et sélectionne le dossier models qui contient diffusion_models, text_encoders et vae. Tu peux conserver la bibliothèque de ComfyUI. Orion ne recopie pas les fichiers.
+4. Sinon, conserve le dossier proposé ou choisis un dossier vide sur un disque disposant d’assez de place. Clique sur l’usage qui t’intéresse, puis sur « Télécharger ».
+
+   Retoucher avec Qwen et SAM     17,36 Go
+   Agrandir avec SeedVR2 et FLUX     19,04 Go
+   Agrandir avec Kandinsky et FLUX     18,30 Go
+   Toutes les fonctions     44,50 Go
+
+Ces volumes sont estimés pour un dossier vide. Les deux modes d’agrandissement partagent plusieurs fichiers. Pour utiliser uniquement SAM, coche sa ligne en bas de la liste.
+
+5. Attends la fin de la vérification, puis ferme l’assistant. Pour ajouter d’autres fonctions, clique en haut sur « Modèles ». Si tu utilises un seul moteur d’agrandissement, choisis-le sous « Restauration ».
+
+En cas de coupure, sélectionne à nouveau le même usage et clique sur « Télécharger ». Le fichier temporaire .orion-part permet une reprise si le serveur la prend en charge. Pour changer de disque après une pause, la reprise nécessite le même fichier temporaire dans le dossier correspondant.
+
+« Présent » signifie que le nom et la taille correspondent. « Vérifié » indique qu’Orion vient de comparer l’empreinte SHA-256 du téléchargement. « À vérifier » signale une taille inattendue. Déplace ce fichier en lieu sûr et actualise. Les fichiers existants ne sont pas écrasés.
+
+Le bouton Source ouvre la page de l’éditeur pour le fichier et sa licence. En installation manuelle, utilise le chemin et le nom indiqués dans Orion, puis Actualiser. Les deux poids Kandinsky ont le même nom sur le site. Enregistre-les séparément sous les noms de destination indiqués ci-dessous.
+
+FR / GB  •  FIRST RUN
+
+Extract the complete archive. Run Orion4D_Magnific.exe. Switch to GB in the top bar after closing the first window. Click Models. Choose an existing library or an empty folder, select a task and click Download. Pause preserves partial files. Use Refresh after a manual installation. Existing files are kept.
+
+FICHIERS ET SOURCES  /  FILES AND SOURCES
+
+diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
+https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
+
+text_encoders/qwen3vl_8b_int8_convrot.safetensors
+https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors
+
+vae/qwen_image_2.1_vae_bf16.safetensors
+https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/vae/qwen_image_2.1_vae_bf16.safetensors
+
+diffusion_models/kandinsky_imagesr_2_0_bf16.safetensors
+https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/blob/main/transformer/diffusion_pytorch_model.safetensors
+
+vae/kandinsky_imagesr_2_0_vae.safetensors
+https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/blob/main/vae/diffusion_pytorch_model.safetensors
+
+diffusion_models/seedvr2_7b_int8_convrot.safetensors
+https://huggingface.co/Comfy-Org/SeedVR2/blob/main/diffusion_models/seedvr2_7b_int8_convrot.safetensors
+
+vae/seedvr2_ema_vae_fp16.safetensors
+https://huggingface.co/Comfy-Org/SeedVR2/blob/main/vae/seedvr2_ema_vae_fp16.safetensors
+
+diffusion_models/flux-2-klein-4b-fp8.safetensors
+https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/blob/main/flux-2-klein-4b-fp8.safetensors
+
+text_encoders/qwen_3_4b_fp8_mixed.safetensors
+https://huggingface.co/Comfy-Org/z_image_turbo/blob/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors
+
+vae/flux2-vae.safetensors
+https://huggingface.co/Comfy-Org/flux2-dev/blob/main/split_files/vae/flux2-vae.safetensors
+
+facexlib/detection_Resnet50_Final.pth
+https://github.com/xinntao/facexlib/releases/tag/v0.1.0
+
+facexlib/parsing_bisenet.pth
+https://github.com/xinntao/facexlib/releases/tag/v0.2.0
+
+sam2/sam2.1_hiera_tiny-fp16.safetensors
+https://huggingface.co/Kijai/sam2-safetensors/blob/main/sam2.1_hiera_tiny-fp16.safetensors

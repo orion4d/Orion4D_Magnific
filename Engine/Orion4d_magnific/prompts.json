@@ -1,0 +1,6 @@
+{
+  "photo": "Restore the photo: remove blur, noise and compression artifacts, unsharp mask, micro-contrast, natural fine texture, white balance correction. Keep every object, shape, color, face and letter exactly the same.",
+  "detail": "Enhance the photo: rich, sharp, intricate fine detail and crisp natural micro-texture on every surface, natural micro-contrast, high-end photography. Keep every object, material, shape, color and face exactly the same.",
+  "art": "Restore the image: remove blur, noise and compression artifacts, crisp clean lines and edges. Keep exactly the same art style, brush strokes, colors, shapes, faces and letters. Do not make it photographic.",
+  "wide": "Make this image hyper-detailed and photorealistic: intricate fine detail and natural imperfections on every surface. Keep every material exactly as it is (metal stays metal, stone stays stone, wax stays wax, glass stays glass, plastic stays plastic) and do not add any new face, eye, creature or object. Keep the exact same composition, framing and pose: every element stays at the same place with the same size, shape and expression; same colors and lighting."
+}

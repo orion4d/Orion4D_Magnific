@@ -1,0 +1,13 @@
+diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors
+text_encoders/qwen3vl_8b_int8_convrot.safetensors
+vae/qwen_image_2.1_vae_bf16.safetensors
+diffusion_models/kandinsky_imagesr_2_0_bf16.safetensors
+vae/kandinsky_imagesr_2_0_vae.safetensors
+diffusion_models/seedvr2_7b_int8_convrot.safetensors
+vae/seedvr2_ema_vae_fp16.safetensors
+diffusion_models/flux-2-klein-4b-fp8.safetensors
+text_encoders/qwen_3_4b_fp8_mixed.safetensors
+vae/flux2-vae.safetensors
+facexlib/detection_Resnet50_Final.pth
+facexlib/parsing_bisenet.pth
+sam2/sam2.1_hiera_tiny-fp16.safetensors

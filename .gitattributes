@@ -1,0 +1,12 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.cs text eol=lf
+*.xaml text eol=lf
+*.md text eol=lf
+*.npy binary
+*.png binary
+/Core/** -text
+
+/desktop/** -text

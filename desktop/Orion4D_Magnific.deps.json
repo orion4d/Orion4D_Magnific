@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "Orion4D_Magnific/1.0.0": {
+        "runtime": {
+          "Orion4D_Magnific.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Orion4D_Magnific/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

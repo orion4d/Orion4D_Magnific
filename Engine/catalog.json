@@ -1,0 +1,93 @@
+[
+  {
+    "File": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "Size": 7256787829,
+    "Url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/aacf31a6d48e707f352ecba714cee0680da3479b/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "Hash": "8144a0182964aa8403ad6dbc011db837304167d235161b9aabaa8532e967314c"
+  },
+  {
+    "File": "text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+    "Size": 9350798360,
+    "Url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/aacf31a6d48e707f352ecba714cee0680da3479b/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+    "Hash": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f"
+  },
+  {
+    "File": "vae/qwen_image_2.1_vae_bf16.safetensors",
+    "Size": 675509688,
+    "Url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/aacf31a6d48e707f352ecba714cee0680da3479b/vae/qwen_image_2.1_vae_bf16.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/blob/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+    "Hash": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"
+  },
+  {
+    "File": "diffusion_models/kandinsky_imagesr_2_0_bf16.safetensors",
+    "Size": 7929931224,
+    "Url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/resolve/8282a763d733ca85c05ec239f0b8056b8248c0bd/transformer/diffusion_pytorch_model.safetensors",
+    "Page": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/blob/main/transformer/diffusion_pytorch_model.safetensors",
+    "Hash": "ec04f8d456b197bb0281d0ea7bb263f096d4ba3899233fa5c2ff8aceea8796af"
+  },
+  {
+    "File": "vae/kandinsky_imagesr_2_0_vae.safetensors",
+    "Size": 167666902,
+    "Url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/resolve/8282a763d733ca85c05ec239f0b8056b8248c0bd/vae/diffusion_pytorch_model.safetensors",
+    "Page": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/blob/main/vae/diffusion_pytorch_model.safetensors",
+    "Hash": "f5b59a26851551b67ae1fe58d32e76486e1e812def4696a4bea97f16604d40a3"
+  },
+  {
+    "File": "diffusion_models/seedvr2_7b_int8_convrot.safetensors",
+    "Size": 8334897976,
+    "Url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/a31b4bb015e3c4c5e0f518cfbe071c808e3929ce/diffusion_models/seedvr2_7b_int8_convrot.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/SeedVR2/blob/main/diffusion_models/seedvr2_7b_int8_convrot.safetensors",
+    "Hash": "5aa0d25fc9d35e449b659d0c9a5dcb22e2a4fa04032101b95a39da42b32c1be6"
+  },
+  {
+    "File": "vae/seedvr2_ema_vae_fp16.safetensors",
+    "Size": 501324814,
+    "Url": "https://huggingface.co/Comfy-Org/SeedVR2/resolve/a31b4bb015e3c4c5e0f518cfbe071c808e3929ce/vae/seedvr2_ema_vae_fp16.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/SeedVR2/blob/main/vae/seedvr2_ema_vae_fp16.safetensors",
+    "Hash": "20678548f420d98d26f11442d3528f8b8c94e57ee046ef93dbb7633da8612ca1"
+  },
+  {
+    "File": "diffusion_models/flux-2-klein-4b-fp8.safetensors",
+    "Size": 4070624520,
+    "Url": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/resolve/5b4408e59397a4a37ccb46afe426d8ed86379441/flux-2-klein-4b-fp8.safetensors",
+    "Page": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8/blob/main/flux-2-klein-4b-fp8.safetensors",
+    "Hash": "97ed34fe0567e436200f2faee3939b88f2b5d99f8af2a4dc16532c4245c0ccb6"
+  },
+  {
+    "File": "text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+    "Size": 5631994051,
+    "Url": "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/z_image_turbo/blob/main/split_files/text_encoders/qwen_3_4b_fp8_mixed.safetensors",
+    "Hash": "72450b19758172c5a7273cf7de729d1c17e7f434a104a00167624cba94f68f15"
+  },
+  {
+    "File": "vae/flux2-vae.safetensors",
+    "Size": 336213556,
+    "Url": "https://huggingface.co/Comfy-Org/flux2-dev/resolve/9630c1b4b6e690497ae0c19bb6b1b35d4ebedcb7/split_files/vae/flux2-vae.safetensors",
+    "Page": "https://huggingface.co/Comfy-Org/flux2-dev/blob/main/split_files/vae/flux2-vae.safetensors",
+    "Hash": "d64f3a68e1cc4f9f4e29b6e0da38a0204fe9a49f2d4053f0ec1fa1ca02f9c4b5"
+  },
+  {
+    "File": "facexlib/detection_Resnet50_Final.pth",
+    "Size": 109497761,
+    "Url": "https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet50_Final.pth",
+    "Page": "https://github.com/xinntao/facexlib/releases/tag/v0.1.0",
+    "Hash": "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d"
+  },
+  {
+    "File": "facexlib/parsing_bisenet.pth",
+    "Size": 53289463,
+    "Url": "https://github.com/xinntao/facexlib/releases/download/v0.2.0/parsing_bisenet.pth",
+    "Page": "https://github.com/xinntao/facexlib/releases/tag/v0.2.0",
+    "Hash": "468e13ca13a9b43cc0881a9f99083a430e9c0a38abd935431d1c28ee94b26567"
+  },
+  {
+    "File": "sam2/sam2.1_hiera_tiny-fp16.safetensors",
+    "Size": 77980668,
+    "Url": "https://huggingface.co/Kijai/sam2-safetensors/resolve/f885607d88bb3f9145efa49c3e3c50a9e5bf13eb/sam2.1_hiera_tiny-fp16.safetensors",
+    "Page": "https://huggingface.co/Kijai/sam2-safetensors/blob/main/sam2.1_hiera_tiny-fp16.safetensors",
+    "Hash": "d1d2ce29ab41b11621df259292b4dac23036ad2e726f3efcbcfcdf3f95ddeb85"
+  }
+]

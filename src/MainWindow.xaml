@@ -1,0 +1,196 @@
+<Window x:Class="Orion.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Orion4D Magnific   •   Portable" Width="1400" Height="900" MinWidth="1050" MinHeight="690" WindowStartupLocation="CenterScreen" Background="#101216" Foreground="#ECEEF3" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True" AllowDrop="True" Drop="DropFile" PreviewKeyDown="Key" Closing="ClosingApp">
+<Window.Resources>
+ <SolidColorBrush x:Key="a" Color="#99EAD5"/>
+ <Style TargetType="Button">
+  <Setter Property="Background" Value="#292D36"/><Setter Property="Foreground" Value="#E2E5EC"/><Setter Property="BorderBrush" Value="#373B46"/><Setter Property="Padding" Value="12,7"/><Setter Property="Margin" Value="3,0"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+  <Border x:Name="b" CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+  <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#99EAD5"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value=".72"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".42"/></Trigger></ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TextBox"><Setter Property="Background" Value="#111419"/><Setter Property="Foreground" Value="White"/><Setter Property="CaretBrush" Value="White"/><Setter Property="BorderBrush" Value="#3A4149"/><Setter Property="Padding" Value="8,6"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+ <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#E3E5EC"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Margin" Value="0,8"/></Style>
+ <Style TargetType="ComboBox">
+  <Setter Property="Foreground" Value="#F0F1F4"/><Setter Property="MinHeight" Value="32"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
+  <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border CornerRadius="6" Background="#272B34" BorderBrush="#383E49" BorderThickness="1"><TextBlock Text="⌄" Foreground="#B4BCC9" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="9,0,9,4"/></Border></ControlTemplate></ToggleButton.Template></ToggleButton>
+  <ContentPresenter Margin="10,4,26,4" IsHitTestVisible="False" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}"/>
+  <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False"><Border Background="#282C34" MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" Padding="3" BorderBrush="#464E59" BorderThickness="1"><ScrollViewer MaxHeight="330"><ItemsPresenter/></ScrollViewer></Border></Popup>
+  </Grid></ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="9,6"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="b" Padding="{TemplateBinding Padding}" Background="#282C34"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="#385750"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+ <Style x:Key="bar" TargetType="RepeatButton">
+ <Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+ <Grid Background="Transparent"><Border Height="4" Background="{TemplateBinding Background}" CornerRadius="2"/></Grid>
+ </ControlTemplate></Setter.Value></Setter></Style>
+ <Style TargetType="Slider">
+ <Setter Property="Height" Value="22"/><Setter Property="IsMoveToPointEnabled" Value="True"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+ <Grid Background="Transparent"><Track Name="PART_Track">
+ <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource bar}" Command="Slider.DecreaseLarge" Background="#80D2BE"/></Track.DecreaseRepeatButton>
+ <Track.Thumb><Thumb Width="15" Height="15" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
+ <Ellipse Fill="#ADF3DE" Stroke="#1B1E25" StrokeThickness="1.5"/>
+ </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+ <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource bar}" Command="Slider.IncreaseLarge" Background="#414855"/></Track.IncreaseRepeatButton>
+ </Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+ <Style TargetType="ScrollBar">
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+ <Grid Background="#1B1E25"><Track Name="PART_Track" IsDirectionReversed="True" Orientation="{TemplateBinding Orientation}">
+ <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb">
+ <Border Background="#484E5C" CornerRadius="4" Margin="4"/>
+ </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+ </Track></Grid></ControlTemplate></Setter.Value></Setter></Style>
+</Window.Resources>
+<Grid Background="#101216">
+<Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition/><RowDefinition Height="35"/></Grid.RowDefinitions>
+<Border Background="#191C22" BorderBrush="#30343D" BorderThickness="0,0,0,1" Padding="20,0">
+<DockPanel>
+ <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+ <Viewbox Width="34" Height="34"><Canvas Width="40" Height="40"><Path Data="M20,1 L38,20 20,39 2,20Z M20,9 L30,20 20,31 10,20Z" Stroke="#99EAD5" StrokeThickness="2.4"/><Ellipse Width="6" Height="6" Canvas.Left="17" Canvas.Top="17" Fill="#99EAD5"/></Canvas></Viewbox>
+ <TextBlock FontWeight="Bold" FontSize="18" Margin="11,0,5,0" VerticalAlignment="Center">Orion4D</TextBlock><TextBlock Foreground="#99EAD5" FontSize="18" VerticalAlignment="Center">Magnific</TextBlock>
+ <Border Width="1" Height="24" Background="#383C43" Margin="23,0"/>
+ <Button Content="＋  Ouvrir une photo" Click="Open" ToolTip="Ctrl + O"/>
+ </StackPanel>
+ <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+ <ComboBox Name="language" Width="65" Margin="0,0,9,0" ToolTip="Français / British English"/>
+ <Button Name="chooseOutput" Click="Folder" Content="Dossier de sortie" ToolTip="Choisir le dossier où écrire les rendus"/>
+ <Button Click="Explore" Content="Mes rendus  ↗"/>
+ <Button Name="modelButton" Click="EngineSettings" Content="Modèles" Foreground="#99EAD5"/>
+ </StackPanel>
+ <TextBlock Name="fileLabel" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Foreground="#9FA7B5" Margin="18,0"/>
+</DockPanel></Border>
+<Grid Grid.Row="1">
+ <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="365"/></Grid.ColumnDefinitions>
+ <Grid>
+ <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="58"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <DockPanel Margin="12,0">
+ <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
+ <Button Name="samButton" Content="SAM" ToolTip="Sélection intelligente (S) · Cliquez pour commencer un nouvel objet" Click="NewObject" Padding="9,7"/>
+ <Button Name="brushButton" Content="Pinceau" Click="BrushMode" ToolTip="Peindre le masque (B)"/><Button Name="frameButton" Content="Cadre" Click="FrameTool" ToolTip="Cadre (R) · Glisser pour ajouter, clic droit pour retirer"/><Button Name="eraseButton" Content="Gomme" Click="Eraser"/><Button Name="moveButton" Content="Déplacer" Click="MoveMode"/>
+ </StackPanel>
+ <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+ <Button Name="before" Content="Avant" Click="Before"/><Button Name="both" Content="Comparer" Click="Compare"/><Button Name="after" Content="Après" Click="After"/>
+ </StackPanel>
+ </DockPanel>
+ <Border Grid.Row="1" Margin="15,0" BorderBrush="#313640" BorderThickness="1" CornerRadius="10" Background="#0C0E12">
+ <Grid Name="viewport" Focusable="True" LostMouseCapture="LostDrag" ClipToBounds="True" Background="Transparent" SizeChanged="ResizeView" MouseWheel="Wheel" MouseDown="Down" MouseMove="Motion" MouseUp="Up">
+ <Canvas Name="surface" IsHitTestVisible="False">
+ <Image Name="original" Stretch="Fill"/><Image Name="processed" Stretch="Fill"/>
+ <Image Name="paint" Opacity=".52" Stretch="Fill"/>
+ <Canvas Name="samMarks"/>
+ <Rectangle Name="frame" Visibility="Collapsed" Stroke="#99EAD5" StrokeThickness="1.5" StrokeDashArray="5,3" Fill="#3399EAD5"/>
+ <Border Name="divider" Width="2" Background="White"/>
+ <Border Name="grip" CornerRadius="17" Width="34" Height="34" Background="#F8FAFC"><TextBlock Text="‹ ›" Foreground="#131820" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+ <Ellipse Name="cursor" Visibility="Collapsed" Stroke="White" StrokeThickness="1.5"/>
+ </Canvas>
+ <StackPanel Name="empty" HorizontalAlignment="Center" VerticalAlignment="Center">
+ <Viewbox Width="104" Height="90"><Canvas Width="104" Height="90">
+ <Rectangle Width="71" Height="55" RadiusX="8" RadiusY="8" Stroke="#485964" StrokeThickness="2" Canvas.Left="12" Canvas.Top="12" RenderTransformOrigin=".5,.5"><Rectangle.RenderTransform><RotateTransform Angle="-13"/></Rectangle.RenderTransform></Rectangle>
+ <Rectangle Width="73" Height="55" RadiusX="7" RadiusY="7" Fill="#17272B" Stroke="#96DFC9" StrokeThickness="2" Canvas.Left="23" Canvas.Top="24"/>
+ <Path Data="M24,68 L44,46 63,65 75,54 95,73" Stroke="#96DFC9" StrokeThickness="2"/><Ellipse Canvas.Left="66" Canvas.Top="34" Width="9" Height="9" Fill="#96DFC9"/>
+ </Canvas></Viewbox>
+ <TextBlock Text="Déposez une photo ici" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="25" Margin="0,15,0,7"/>
+ <TextBlock Text="PNG, JPEG, TIFF ou BMP  ·  Traitement local" HorizontalAlignment="Center" Foreground="#949DAC"/>
+ <Button Content="Choisir une image" Click="Open" Padding="22,10" HorizontalAlignment="Center" Margin="0,22,0,0"/>
+ </StackPanel>
+ <Border Name="badgeLeft" HorizontalAlignment="Left" VerticalAlignment="Top" Background="#CD14171E" Padding="10,5" Margin="14" CornerRadius="5" IsHitTestVisible="False"><TextBlock Text="AVANT" FontSize="11"/></Border>
+ <Border Name="badgeRight" HorizontalAlignment="Right" VerticalAlignment="Top" Background="#CD14171E" Padding="10,5" Margin="14" CornerRadius="5" IsHitTestVisible="False"><TextBlock Name="resultLabel" Foreground="#99EAD5" FontSize="11"/></Border>
+ </Grid></Border>
+ <StackPanel Grid.Row="2" Name="brushBar" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+ <TextBlock Name="samHelp" Text="Clic +  ·  Clic droit −" Foreground="#99EAD5" VerticalAlignment="Center" Margin="0,0,9,0"/>
+ <Button Name="nextObject" Content="Objet suivant" Click="NewObject"/>
+ <TextBlock Name="frameHelp" Text="Glisser pour ajouter · Clic droit pour retirer" VerticalAlignment="Center" Foreground="#99EAD5" Margin="0,0,12,0"/>
+ <TextBlock Name="sizeLabel" VerticalAlignment="Center" Text="Taille"/><Slider Width="120" Margin="12,0" Name="radius" Minimum="4" Maximum="220" Value="48"/><Button Content="Contours…" Click="OpenEdges" Foreground="#99EAD5" ToolTip="Ajuster les contours du masque (M)"/><Button Content="Annuler" Click="Undo"/><Button Content="Inverser" Click="Invert"/><Button Content="Effacer" Click="ClearMask"/>
+ </StackPanel>
+ <Border Grid.Row="2" Name="edgePanel" Visibility="Collapsed" Margin="15,8,15,0" CornerRadius="8" Padding="12,9" Background="#1B2028" BorderBrush="#35454B" BorderThickness="1">
+ <StackPanel>
+ <Grid>
+ <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <StackPanel>
+ <DockPanel><TextBlock DockPanel.Dock="Right" Foreground="#99EAD5" Text="{Binding ElementName=edgeOffset,Path=Value,StringFormat={}{0:+0;-0;0} px}"/><TextBlock Text="Érosion  −   /   +  Dilatation"/></DockPanel>
+ <Slider Name="edgeOffset" Minimum="-48" Maximum="48" SmallChange="1" IsSnapToTickEnabled="True" ValueChanged="EdgeChange"/>
+ </StackPanel>
+ <StackPanel Grid.Column="2">
+ <DockPanel><TextBlock DockPanel.Dock="Right" Foreground="#99EAD5" Text="{Binding ElementName=edgeSoft,Path=Value,StringFormat={}{0:0} px}"/><TextBlock Text="Adoucissement"/></DockPanel>
+ <Slider Name="edgeSoft" Minimum="0" Maximum="32" SmallChange="1" IsSnapToTickEnabled="True" ValueChanged="EdgeChange"/>
+ </StackPanel>
+ </Grid>
+ <DockPanel Margin="0,6,0,0">
+ <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+ <Button Content="↺" ToolTip="Réinitialiser" Click="ResetEdges" Padding="10,5"/>
+ <Button Content="Fermer" Click="DiscardEdges" Padding="10,5" ToolTip="Abandonner les modifications (Échap)"/>
+ <Button Name="applyEdges" Content="Appliquer" Click="ApplyEdges" Padding="12,5" Background="#99EAD5" Foreground="#10231F" FontWeight="SemiBold"/>
+ </StackPanel>
+ <CheckBox Name="showInitial" Content="Masque initial" Click="EdgeView" Margin="0,0,14,0"/>
+ <CheckBox Name="maskAlone" Content="Noir et blanc" Click="EdgeView" Margin="0,0,12,0"/>
+ <TextBlock Name="edgeState" Foreground="#FFC5A8" VerticalAlignment="Center" FontSize="12"/>
+ </DockPanel>
+ </StackPanel></Border>
+ <DockPanel Grid.Row="3" Margin="15,0">
+ <TextBlock Name="dimensions" Foreground="#A1AAB9" VerticalAlignment="Center" FontSize="12"/>
+ <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+ <Button Content="−" Click="Minus"/><Button Name="zoomLabel" Content="100 %" Click="Actual"/><Button Content="+" Click="Plus"/><Button Content="Ajuster" Click="Fit"/></StackPanel>
+ </DockPanel>
+ <ScrollViewer Grid.Row="4" MaxHeight="105" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"><StackPanel Name="history" Orientation="Horizontal" Margin="12,0"/></ScrollViewer>
+ </Grid>
+ <Border Grid.Column="1" Background="#1B1E25" BorderBrush="#30343C" BorderThickness="1,0,0,0">
+ <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <StackPanel Margin="17,15,17,8">
+ <UniformGrid Columns="2" Margin="0,0,0,13" Name="modes">
+ <Button Name="upMode" Content="Agrandir" Click="SwitchMode" Padding="4,9" FontWeight="SemiBold"/>
+ <Button Name="editMode" Content="Éditer  ·  Qwen" Click="SwitchMode" Padding="4,9" FontWeight="SemiBold"/>
+ </UniformGrid>
+ <DockPanel><Button Name="resetAll" DockPanel.Dock="Right" Content="Réinitialiser" Click="Reset" Padding="9,5" FontSize="12"/><TextBlock FontSize="19" FontWeight="SemiBold" Name="panelTitle" Text="Réglages" VerticalAlignment="Center"/></DockPanel>
+ <ComboBox Name="preset" Margin="0,13,0,12" SelectionChanged="Preset"/>
+ <UniformGrid Name="tabs" Columns="3"><Button Name="tabMain" Click="Tab" Content="Rendu" Padding="5,7"/><Button Name="tabFix" Click="Tab" Content="Retouche" Padding="5,7"/><Button Name="tabPro" Click="Tab" Content="Avancé" Padding="5,7"/></UniformGrid>
+ </StackPanel>
+ <ScrollViewer Name="scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20,0,16,14"><Grid>
+ <StackPanel Name="editPanel" Visibility="Collapsed">
+ <TextBlock Foreground="#93ADAB" Text="Qwen Image 2.1 Turbo   /   8 étapes" Margin="0,0,0,10"/>
+ <ComboBox Name="editPreset" SelectionChanged="EditPreset"/>
+ <TextBlock Text="Consigne de retouche" Margin="0,14,0,6" FontWeight="SemiBold"/>
+ <TextBox Name="instruction" Height="98" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" MaxLength="2400"/>
+ <TextBlock Text="Décris la modification et ce qui doit rester intact." TextWrapping="Wrap" FontSize="12" Foreground="#A1AAB9" Margin="0,5,0,6"/>
+ <DockPanel Margin="0,5,0,6"><Button Content="×" Click="ClearReference" ToolTip="Enlever la référence" DockPanel.Dock="Right"/><Button Click="Reference" ToolTip="Ajouter une deuxième image pour guider le modèle"><StackPanel Orientation="Horizontal"><Image Name="referenceImage" Width="32" Height="28" Visibility="Collapsed" Stretch="UniformToFill" Margin="0,0,7,0"/><TextBlock Name="referenceName" MaxWidth="190" TextTrimming="CharacterEllipsis" Text="＋  Image de référence" VerticalAlignment="Center"/></StackPanel></Button></DockPanel>
+ <TextBlock Foreground="#99EAD5" Text="APPLICATION" FontWeight="SemiBold" FontSize="11" Margin="0,12,0,6"/>
+ <CheckBox Name="localEdit" Content="Inpainting local HD" Checked="LocalChanged" Unchecked="LocalChanged" ToolTip="Concentre Qwen sur la sélection. Les pixels extérieurs sont conservés."/>
+ <DockPanel Name="contextRow" Visibility="Collapsed" Margin="0,2,0,10">
+ <TextBlock Text="Contexte" Width="103" VerticalAlignment="Center"/>
+ <TextBlock DockPanel.Dock="Right" Width="50" TextAlignment="Right" Text="{Binding ElementName=contextSize,Path=Value,StringFormat={}{0:0} %}"/>
+ <Slider Name="contextSize" Minimum="5" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" Value="25"/>
+ </DockPanel>
+ <DockPanel><Button Content="Peindre" DockPanel.Dock="Right" Click="BrushMode"/><ComboBox Name="editArea"/></DockPanel>
+ <TextBlock Text="Auto applique la retouche à la zone peinte, ou à toute la photo si le masque est vide." Foreground="#A1AAB9" TextWrapping="Wrap" FontSize="12" Margin="0,6,0,10"/>
+ <DockPanel><TextBlock Text="Intensité"/><TextBlock Text="{Binding ElementName=amount,Path=Value,StringFormat={}{0:0} %}" TextAlignment="Right" Foreground="#99EAD5"/></DockPanel>
+ <Slider Name="amount" Minimum="1" Maximum="100" Value="100" IsSnapToTickEnabled="True"/>
+ <DockPanel Margin="0,6,0,0"><TextBlock Text="Bord doux"/><TextBlock Text="{Binding ElementName=soft,Path=Value,StringFormat={}{0:0} px}" TextAlignment="Right" Foreground="#99EAD5"/></DockPanel>
+ <Slider Name="soft" Minimum="0" Maximum="48" Value="3" IsSnapToTickEnabled="True"/>
+ <TextBlock Foreground="#99EAD5" Text="CALCUL" FontWeight="SemiBold" FontSize="11" Margin="0,13,0,8"/>
+ <DockPanel Margin="0,0,0,8"><TextBlock Width="123" Text="Résolution IA" VerticalAlignment="Center"/><ComboBox Name="editSize"/></DockPanel>
+ <DockPanel Margin="0,0,0,8"><TextBlock Width="123" Text="Cache Qwen" VerticalAlignment="Center"/><ComboBox Name="editCache"/></DockPanel>
+ <CheckBox Name="reduceVRAM" Content="Réduire la résolution IA si nécessaire" IsChecked="True" ToolTip="Après deux échecs mémoire à la taille choisie, essayer des tailles inférieures. Les dimensions du fichier final sont conservées."/>
+ <TextBlock Name="vramInfo" TextWrapping="Wrap" Foreground="#99EAD5" FontSize="12" Margin="0,2,0,8" Text="VRAM automatique · Mesure au lancement du rendu"/>
+ <Button Click="ReleaseGPU" Content="Libérer la VRAM d’Orion" Margin="0,0,0,10" ToolTip="Ferme le moteur privé. Il redémarrera au prochain rendu."/>
+ <DockPanel><TextBlock Width="123" Text="Graine" VerticalAlignment="Center"/><Button Content="↻" DockPanel.Dock="Right" Click="NewSeed" ToolTip="Nouvelle graine"/><TextBox Name="editSeed" MaxLength="15" Text="42"/></DockPanel>
+ <TextBlock Text="La sortie conserve les dimensions de la source. Pour agrandir ensuite, choisis « Utiliser ce résultat »." Foreground="#A1AAB9" TextWrapping="Wrap" Margin="0,10" FontSize="12"/>
+ </StackPanel>
+ <StackPanel Name="mainPanel"/><StackPanel Name="fixPanel" Visibility="Collapsed"/><StackPanel Name="proPanel" Visibility="Collapsed"/>
+ </Grid></ScrollViewer>
+ <Border Grid.Row="2" Padding="16,12,16,15" BorderBrush="#343943" BorderThickness="0,1,0,0"><StackPanel>
+ <UniformGrid Columns="2" Margin="0,0,0,11" Name="chain" Visibility="Collapsed"><Button Name="useResult" Content="Utiliser ce résultat" Click="UseResult" Padding="4,7"/><Button Name="restoreSource" Click="RestoreSource" Content="Source initiale" Padding="4,7"/></UniformGrid>
+ <DockPanel Margin="0,0,0,9">
+ <Button DockPanel.Dock="Right" Content="↺" Click="DefaultFolder" ToolTip="Revenir à output_orion" Padding="8,4"/>
+ <Button Click="Folder" Padding="8,4" HorizontalContentAlignment="Stretch"><TextBlock Name="outputLabel" MaxWidth="244" TextTrimming="CharacterEllipsis" FontSize="12"/></Button>
+ </DockPanel>
+ <DockPanel Margin="4,0,4,11"><CheckBox Name="psd" Content="PSD à calques" IsChecked="True" Margin="0"/><TextBlock Name="estimate" TextAlignment="Right" Foreground="#9FA8B8" FontSize="12"/></DockPanel>
+ <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="108"/><ColumnDefinition/></Grid.ColumnDefinitions>
+ <Button Name="preview" Content="Aperçu" Click="Preview" Height="43" ToolTip="Essai réduit, jusqu’à 1 024 px"/><Button Grid.Column="1" Name="run" Background="#99EAD5" Foreground="#10231F" Content="Générer  →" FontWeight="Bold" FontSize="15" Click="Run"/>
+ </Grid></StackPanel></Border>
+ </Grid></Border>
+</Grid>
+<Border Grid.Row="2" Background="#20242B" Padding="17,0"><DockPanel>
+ <TextBlock Name="gpu" Foreground="#98CCBD" DockPanel.Dock="Right" VerticalAlignment="Center" FontSize="12"/>
+ <ProgressBar Name="progress" Width="78" Height="5" Foreground="#99EAD5" Background="#444A55" BorderThickness="0" Margin="0,0,12,0"/>
+ <TextBlock Name="status" VerticalAlignment="Center" Text="Prêt à ouvrir une photo" TextTrimming="CharacterEllipsis" FontSize="12"/>
+</DockPanel></Border>
+</Grid></Window>
