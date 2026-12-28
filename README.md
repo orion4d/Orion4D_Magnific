@@ -10,7 +10,8 @@
 
 Orion4D Magnific associe une interface Windows en français et en anglais à un moteur ComfyUI embarqué. Aucun serveur à démarrer, aucun workflow à importer.
 
-![Comparaison dans Orion4D Magnific, du disque rouge au velours bleu avec le carré de droite préservé](docs/orion.png)
+<img width="1595" height="1132" alt="image" src="https://github.com/user-attachments/assets/9006b7e1-990e-4e84-b515-ee68aa62e287" />
+
 
 ### Installation sous Windows
 
