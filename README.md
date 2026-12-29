@@ -10,7 +10,7 @@
 
 Orion4D Upscaler Pro associe une interface Windows en français et en anglais à un moteur ComfyUI embarqué. Aucun serveur à démarrer, aucun workflow à importer.
 
-![Orion4D Upscaler Pro · Avant et après / Before and after](docs/orion.png)
+<img width="2540" height="1360" alt="image" src="https://github.com/user-attachments/assets/32281f20-0fdb-4f61-89e0-343038d42a96" />
 
 
 ### Installation sous Windows
