@@ -43,7 +43,7 @@
     }
   },
   "7": {
-    "class_type": "OrionMagnificPaint",
+    "class_type": "OrionUpscalerProPaint",
     "inputs": {
       "mode": "Auto",
       "mask": [
@@ -57,7 +57,7 @@
     }
   },
   "8": {
-    "class_type": "OrionMagnificRepair",
+    "class_type": "OrionUpscalerProRepair",
     "inputs": {
       "repair": false,
       "region": "Partout",
@@ -244,7 +244,7 @@
     }
   },
   "20": {
-    "class_type": "OrionMagnificGlobal",
+    "class_type": "OrionUpscalerProGlobal",
     "inputs": {
       "plan": [
         "9",
@@ -653,7 +653,7 @@
     }
   },
   "47": {
-    "class_type": "OrionMagnificLayers",
+    "class_type": "OrionUpscalerProLayers",
     "inputs": {
       "hdr": 0.0,
       "style": "Auto",
@@ -678,10 +678,10 @@
     }
   },
   "48": {
-    "class_type": "OrionMagnificExport",
+    "class_type": "OrionUpscalerProExport",
     "inputs": {
       "export_psd": true,
-      "filename_prefix": "Orion/Magnific",
+      "filename_prefix": "Orion/UpscalerPro",
       "base": [
         "47",
         0

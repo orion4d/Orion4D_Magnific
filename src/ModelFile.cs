@@ -41,7 +41,7 @@ internal sealed record ModelFile(string File,long Size,string Url,string Page,st
             long start=dst.Length;
             if(start<Size){
                 using var req=new HttpRequestMessage(HttpMethod.Get,Url);
-                req.Headers.UserAgent.ParseAdd("Orion4D-Magnific/1.0");
+                req.Headers.UserAgent.ParseAdd("Orion4D-Upscaler-Pro/1.0");
                 if(start>0)req.Headers.Range=new RangeHeaderValue(start,null);
                 using var reply=await (client??Client).SendAsync(req,HttpCompletionOption.ResponseHeadersRead,cancel);
                 reply.EnsureSuccessStatusCode();

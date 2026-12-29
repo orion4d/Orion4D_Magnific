@@ -2,7 +2,7 @@
 import torch,local_edit
 import numpy as np
 from scipy.ndimage import gaussian_filter
-import Orion4d_magnific as studio
+import Orion4D_Upscaler_Pro as studio
 
 SIGMAS="1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
 STAGES={60:"Qwen • Modèle Turbo",61:"Qwen • Encodeur visuel 8B",62:"Qwen • VAE",63:"Qwen • Mémoire",64:"Qwen • Analyse de la consigne",69:"Qwen • Retouche en 8 étapes",70:"Qwen • Décodage",71:"Qwen • Fusion du masque"}
@@ -69,6 +69,6 @@ def make(edit,preview,seed,ref):
            if tile else add(70,"VAEDecode",samples=latent,vae=vae))
     add(71,"OrionEditComposite",photo=photo,edit=image,mask=["1",1],area=edit["area"],amount=edit["amount"],feather=edit["feather"])
     if local:g["71"]["inputs"]["region"]=["74",2]
-    add(48,"OrionMagnificExport",base=["71",0],creation=["71",1],zone=["71",2],rendu=["71",3],export_psd=False,filename_prefix="Edit")
+    add(48,"OrionUpscalerProExport",base=["71",0],creation=["71",1],zone=["71",2],rendu=["71",3],export_psd=False,filename_prefix="Edit")
     return g
 

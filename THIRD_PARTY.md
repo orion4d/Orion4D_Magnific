@@ -5,7 +5,7 @@ Les sources et notices fournies par les éditeurs restent associées à leurs co
 | Composant | Origine et fichiers |
 | --- | --- |
 | Moteur ComfyUI 0.46.0 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI), sous-ensemble des sources dans [Core](Core), [licence GPL v3](Core/LICENSE) |
-| Kandinsky ImageSR | [Référence](https://github.com/kandinskylab/kandinsky-image-sr), [notice MIT du module](Engine/Orion4d_magnific/LICENSE) |
+| Kandinsky ImageSR | [Référence](https://github.com/kandinskylab/kandinsky-image-sr), [notice MIT du module](Engine/Orion4D_Upscaler_Pro/LICENSE) |
 | CPython 3.13.11 | [Python](https://www.python.org/), `python/LICENSE.txt` dans l’archive |
 | .NET Desktop 9.0.23 (installation directe), 9.0.5 (archive initiale) | [Runtime .NET](https://github.com/dotnet/runtime), `dotnet/LICENSE.txt` et `dotnet/ThirdPartyNotices.txt` |
 | PyTorch 2.12.0+cu130 et bibliothèques NVIDIA | [PyTorch](https://pytorch.org/), [CUDA](https://developer.nvidia.com/cuda-toolkit), répertoire `python/Lib/site-packages/torch` et métadonnées des distributions |

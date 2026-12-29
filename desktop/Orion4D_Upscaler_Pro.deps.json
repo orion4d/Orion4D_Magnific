@@ -6,15 +6,15 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v9.0": {
-      "Orion4D_Magnific/1.0.0": {
+      "Orion4D_Upscaler_Pro/1.0.1": {
         "runtime": {
-          "Orion4D_Magnific.dll": {}
+          "Orion4D_Upscaler_Pro.dll": {}
         }
       }
     }
   },
   "libraries": {
-    "Orion4D_Magnific/1.0.0": {
+    "Orion4D_Upscaler_Pro/1.0.1": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

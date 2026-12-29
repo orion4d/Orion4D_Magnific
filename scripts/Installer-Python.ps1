@@ -12,10 +12,24 @@ function Test-OrionAsset {
     if ((Get-Item -LiteralPath $Path).Length -ne $Item.size) { return $false }
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -eq $Item.sha256
 }
+# Update only Orion application files, keeping models, runtime, preferences and renders.
+function Update-OrionApp {
+    param([string]$Dir)
+    if (Test-Path -LiteralPath (Join-Path $Dir 'Orion4D_Upscaler_Pro.exe')) { return }
+    if (!(Test-Path -LiteralPath (Join-Path $Dir 'Orion4D_Magnific.exe'))) { return }
+    Write-Host "Mise a jour de l'interface et du moteur Orion4D Upscaler Pro..."
+    foreach ($name in 'Engine','tests') {
+        & robocopy.exe (Join-Path $root $name) (Join-Path $Dir $name) /E /IS /IT /XJ /R:2 /W:1 /XD __pycache__ /XF *.pyc /NFL /NDL /NJH /NJS
+        if ($LASTEXITCODE -ge 8) { throw "Copie impossible : $name" }
+    }
+    Get-ChildItem (Join-Path $root 'src') -File | Copy-Item -Destination (Join-Path $Dir 'src')
+    foreach ($name in 'DEMARRAGE.md','LIRE-MOI.txt') { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $Dir }
+    Get-ChildItem (Join-Path $root 'desktop') -Filter 'Orion4D_Upscaler_Pro.*' -File | Sort-Object { $_.Extension -eq '.exe' } | Copy-Item -Destination $Dir
+}
 function Test-OrionInstall {
     param($Dir)
     $python = Join-Path $Dir 'python\python.exe'
-    $app = Join-Path $Dir 'Orion4D_Magnific.exe'
+    $app = Join-Path $Dir 'Orion4D_Upscaler_Pro.exe'
     if (!(Test-Path -LiteralPath $python) -or !(Test-Path -LiteralPath $app)) { throw "Installation incomplete dans $Dir" }
     & $python -s -X utf8 -B -c "import sys, pathlib, torch, torchvision, sam2, cv2; assert sys.version_info[:2]==(3,13); assert pathlib.Path(torch.__file__).resolve().is_relative_to(pathlib.Path(sys.executable).parent.resolve()); print('Python',sys.version.split()[0], 'PyTorch',torch.__version__); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA indisponible - verifier le pilote NVIDIA')"
     if ($LASTEXITCODE -ne 0) { throw 'Echec du test Python / PyTorch.' }
@@ -25,6 +39,7 @@ function Test-OrionInstall {
 if (![Environment]::Is64BitOperatingSystem) { throw 'Windows x64 requis.' }
 if (Test-Path -LiteralPath $target) {
     Write-Host "Installation existante conservee. Verification..."
+    Update-OrionApp $target
     Test-OrionInstall $target
     Write-Host "Orion est pret dans $target"
     exit 0
@@ -89,6 +104,7 @@ if ($legacy) {
     foreach ($name in 'DEMARRAGE.md','LIRE-MOI.txt') { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $ready }
 }
 Write-Host 'Verification de Python, PyTorch et .NET. Le premier chargement peut prendre plusieurs minutes.'
+Update-OrionApp $ready
 Test-OrionInstall $ready
 [IO.Directory]::Move($ready,$target)
 [IO.Directory]::Delete($stage,$false)

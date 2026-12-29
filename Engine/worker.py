@@ -27,7 +27,7 @@ import nodes,execution,folder_paths,torch,comfy.utils
 if Path(folder_paths.models_dir).resolve()!=model_root:raise RuntimeError("Model folder mismatch")
 print("Orion Portable",sys.executable,sys.path,folder_paths.models_dir,file=sys.stderr,flush=True)
 from PIL import Image,ImageOps
-import Orion4d_magnific as studio
+import Orion4D_Upscaler_Pro as studio
 
 async def init():
     await nodes.init_public_apis()

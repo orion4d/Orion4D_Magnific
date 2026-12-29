@@ -1,4 +1,4 @@
-# Orion4D Magnific v1.0.0 · Windows x64
+# Orion4D Upscaler Pro v1.0.1 · Windows x64
 
 Première version portable avec interface FR/GB, comparaison avant/après, retouche locale Qwen, sélection SAM, pinceau, gomme, cadre, réglage des contours et exports PNG/PSD. L’agrandissement associe SeedVR2 ou Kandinsky à FLUX.2 Klein.
 

@@ -54,7 +54,7 @@ public partial class MainWindow:Window {
     void Alert(string msg){
         if(closing)return;
         msg=TranslateMetrics(L(msg));status.Text=msg;
-        MessageBox.Show(this,msg,"Orion4D Magnific",MessageBoxButton.OK,MessageBoxImage.Information);
+        MessageBox.Show(this,msg,"Orion4D Upscaler Pro",MessageBoxButton.OK,MessageBoxImage.Information);
     }
     void Folder(object s,RoutedEventArgs e){
         if(busy)return;

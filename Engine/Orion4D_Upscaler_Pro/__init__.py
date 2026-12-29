@@ -1,4 +1,4 @@
-"""Orion4d_magnific — ComfyUI entry point. Includes compatibility IDs for both previous graphs."""
+"""Orion4D_Upscaler_Pro — ComfyUI entry point. Includes compatibility IDs for both previous graphs."""
 from pathlib import Path
 import numpy as np
 import torch
@@ -7,7 +7,7 @@ from scipy.ndimage import maximum_filter
 import folder_paths
 from . import studio, finish, psd
 
-CATEGORY="Orion4d_magnific"
+CATEGORY="Orion4D_Upscaler_Pro"
 MODES=["Auto","Partout","Zone peinte","Proteger la zone peinte"]
 
 
@@ -130,7 +130,7 @@ class Export(studio.Node):
     def INPUT_TYPES(cls):
         return {"required":{"base":("IMAGE",),"creation":("IMAGE",),"zone":("MASK",),"rendu":("IMAGE",),
             "export_psd":("BOOLEAN",{"default":True}),
-            "filename_prefix":("STRING",{"default":"Orion/Magnific"})},
+            "filename_prefix":("STRING",{"default":"Orion/UpscalerPro"})},
             "hidden":{"prompt":"PROMPT","extra_pnginfo":"EXTRA_PNGINFO"}}
     def run(self,base,creation,zone,rendu,export_psd,filename_prefix,prompt=None,extra_pnginfo=None):
         from nodes import SaveImage
@@ -143,7 +143,7 @@ class Export(studio.Node):
             def u8(x):
                 return np.rint(x[0].cpu().numpy().clip(0,1)*255).astype("uint8")
             psd.write(target,u8(base),u8(creation),u8(zone),u8(rendu))
-            print("Orion4d_magnific PSD",target)
+            print("Orion4D_Upscaler_Pro PSD",target)
         return saved
 
 
@@ -160,7 +160,14 @@ class LegacyFaces(studio.Protect):
 NODE_CLASS_MAPPINGS={**studio.NODE_CLASS_MAPPINGS,
     "OrionKleinSlice":studio.Slice,"OrionKleinMerge":studio.Merge,
     "OrionKleinColor":studio.Color,"OrionKleinFaces":LegacyFaces,
-    "OrionMagnificRepair":Repair,"OrionMagnificPaint":Paint,"OrionMagnificGlobal":Global,
-    "OrionMagnificLayers":Layers,"OrionMagnificExport":Export}
+    "OrionUpscalerProRepair":Repair,"OrionUpscalerProPaint":Paint,"OrionUpscalerProGlobal":Global,
+    "OrionUpscalerProLayers":Layers,"OrionUpscalerProExport":Export}
 NODE_DISPLAY_NAME_MAPPINGS={k:"Orion • "+v.__name__ for k,v in NODE_CLASS_MAPPINGS.items()}
 
+
+# Older saved ComfyUI workflows still refer to these five class IDs.
+for key, cls in tuple(NODE_CLASS_MAPPINGS.items()):
+    if key.startswith("OrionUpscalerPro"):
+        alias = key.replace("OrionUpscalerPro", "OrionMagnific", 1)
+        NODE_CLASS_MAPPINGS[alias] = cls
+        NODE_DISPLAY_NAME_MAPPINGS[alias] = NODE_DISPLAY_NAME_MAPPINGS[key] + " (legacy)"

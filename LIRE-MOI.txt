@@ -1,7 +1,7 @@
-﻿ORION4D MAGNIFIC  •  PREMIER DÉMARRAGE
+﻿ORION4D UPSCALER PRO  •  PREMIER DÉMARRAGE
 
 1. Extrais toute l’archive dans un dossier accessible en écriture, par exemple D:\Orion.
-2. Double-clique sur Orion4D_Magnific.exe. Si la bibliothèque est vide, l’assistant s’ouvre.
+2. Double-clique sur Orion4D_Upscaler_Pro.exe. Si la bibliothèque est vide, l’assistant s’ouvre.
 3. Déjà des modèles ? Choisis « Changer de dossier… » et sélectionne le dossier models qui contient diffusion_models, text_encoders et vae. Tu peux conserver la bibliothèque de ComfyUI. Orion ne recopie pas les fichiers.
 4. Sinon, conserve le dossier proposé ou choisis un dossier vide sur un disque disposant d’assez de place. Clique sur l’usage qui t’intéresse, puis sur « Télécharger ».
 
@@ -22,7 +22,7 @@ Le bouton Source ouvre la page de l’éditeur pour le fichier et sa licence. En
 
 FR / GB  •  FIRST RUN
 
-Extract the complete archive. Run Orion4D_Magnific.exe. Switch to GB in the top bar after closing the first window. Click Models. Choose an existing library or an empty folder, select a task and click Download. Pause preserves partial files. Use Refresh after a manual installation. Existing files are kept.
+Extract the complete archive. Run Orion4D_Upscaler_Pro.exe. Switch to GB in the top bar after closing the first window. Click Models. Choose an existing library or an empty folder, select a task and click Download. Pause preserves partial files. Use Refresh after a manual installation. Existing files are kept.
 
 FICHIERS ET SOURCES  /  FILES AND SOURCES
 

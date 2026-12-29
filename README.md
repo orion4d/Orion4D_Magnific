@@ -1,4 +1,4 @@
-# Orion4D Magnific · V1
+# Orion4D Upscaler Pro · V1
 
 [Français](#français) · [English](#english)
 
@@ -8,9 +8,9 @@
 
 ## Français
 
-Orion4D Magnific associe une interface Windows en français et en anglais à un moteur ComfyUI embarqué. Aucun serveur à démarrer, aucun workflow à importer.
+Orion4D Upscaler Pro associe une interface Windows en français et en anglais à un moteur ComfyUI embarqué. Aucun serveur à démarrer, aucun workflow à importer.
 
-<img width="1595" height="1132" alt="image" src="https://github.com/user-attachments/assets/9006b7e1-990e-4e84-b515-ee68aa62e287" />
+![Orion4D Upscaler Pro · Avant et après / Before and after](docs/orion.png)
 
 
 ### Installation sous Windows
@@ -27,7 +27,7 @@ L’application et les bibliothèques Visual C++ se trouvent dans [desktop](desk
 
 ### Réutiliser les téléchargements hors ligne
 
-Après une première installation, copiez le dépôt et son cache `archives\direct` sur un autre PC. Depuis la racine du dépôt, exécutez `.\Installer_Python.bat -Offline` dans PowerShell. Vous pouvez aussi copier directement le dossier complet `dist\Orion4D_Portable` et lancer `Orion4D_Magnific.exe`. Les poids des modèles restent séparés.
+Après une première installation, copiez le dépôt et son cache `archives\direct` sur un autre PC. Depuis la racine du dépôt, exécutez `.\Installer_Python.bat -Offline` dans PowerShell. Vous pouvez aussi copier directement le dossier complet `dist\Orion4D_Portable` et lancer `Orion4D_Upscaler_Pro.exe`. Les poids des modèles restent séparés.
 
 Une fois l’installation vérifiée, vous pouvez supprimer le cache pour libérer environ 2,4 Go si vous ne prévoyez pas de réinstallation hors ligne.
 
@@ -76,7 +76,7 @@ Après installation de la V1 et du SDK .NET 9 x64, fermez Orion puis exécutez d
 
 ## English
 
-Orion4D Magnific combines a desktop interface in English and French with an embedded ComfyUI engine. Image processing runs locally. You can start editing without setting up a server or importing a workflow.
+Orion4D Upscaler Pro combines a desktop interface in English and French with an embedded ComfyUI engine. Image processing runs locally. You can start editing without setting up a server or importing a workflow.
 
 ### Windows setup
 
@@ -92,7 +92,7 @@ The [desktop](desktop) folder contains the Windows app and Visual C++ libraries.
 
 ### Offline installation
 
-After the first installation, copy the repository and its `archives\direct` cache to another PC. Run `.\Installer_Python.bat -Offline` in PowerShell from the repository root. Alternatively, copy the entire `dist\Orion4D_Portable` folder and start `Orion4D_Magnific.exe`. Model weights are stored separately.
+After the first installation, copy the repository and its `archives\direct` cache to another PC. Run `.\Installer_Python.bat -Offline` in PowerShell from the repository root. Alternatively, copy the entire `dist\Orion4D_Portable` folder and start `Orion4D_Upscaler_Pro.exe`. Model weights are stored separately.
 
 Once the app works, you can delete the download cache to recover about 2.4 GB if you don’t need it for offline installation.
 

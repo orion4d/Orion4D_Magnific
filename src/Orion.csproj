@@ -6,7 +6,10 @@
     <AppHostDotNetSearch>AppRelative</AppHostDotNetSearch>
     <AppHostRelativeDotNet>dotnet</AppHostRelativeDotNet>
     <PlatformTarget>x64</PlatformTarget>
-    <AssemblyName>Orion4D_Magnific</AssemblyName>
+    <AssemblyName>Orion4D_Upscaler_Pro</AssemblyName>
+    <Product>Orion4D Upscaler Pro</Product>
+    <AssemblyTitle>Orion4D Upscaler Pro</AssemblyTitle>
+    <Version>1.0.1</Version>
     <Nullable>disable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <NuGetAudit>false</NuGetAudit>

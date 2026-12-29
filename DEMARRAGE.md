@@ -1,26 +1,26 @@
-# Orion4D Magnific Portable · Windows x64
+# Orion4D Upscaler Pro Portable · Windows x64
 
 1. Extrais tout le dossier dans un chemin court et accessible en écriture, par exemple D:\Orion. Conserve ensemble le programme, ses DLL et ses sous-dossiers.
-2. Ouvre **Orion4D_Magnific.exe**. Le premier démarrage du moteur peut prendre plusieurs minutes.
+2. Ouvre **Orion4D_Upscaler_Pro.exe**. Le premier démarrage du moteur peut prendre plusieurs minutes.
 3. **Modèles** ouvre l’assistant. Sélectionne une bibliothèque existante ou un dossier vide. Clique sur l’usage souhaité et sur **Télécharger** pour obtenir les fichiers manquants. Le téléchargement ne démarre qu’à ta demande.
 4. **Suspendre** conserve les fichiers partiels. **Actualiser** détecte les fichiers installés manuellement. Consulte [le guide de téléchargement](LIRE-MOI.txt) pour les volumes, les sources et les solutions en cas de problème.
 5. Le dossier **output_orion** accueille les rendus. Le dossier **Data** contient les préférences, caches et journaux. Les chemins internes à la distribution restent relatifs. Si la lettre d’un lecteur externe change, sélectionne à nouveau sa bibliothèque.
 
 Le programme inclut CPython 3.13, les bibliothèques IA, PyTorch CUDA 13.0, les modules du moteur ComfyUI 0.46 et .NET Desktop 9. Aucun serveur ComfyUI, venv, SDK .NET ou Python système à installer. Prévoir Windows x64, un GPU NVIDIA adapté et son pilote compatible CUDA 13.0. Configuration de référence RTX 4060 Ti 16 Go. Le logiciel est local et non signé. Pour changer de machine, copie le dossier complet ou extrais l’archive, puis reconnecte les modèles.
 
-**GB** — Extract the complete folder to a short writable path. Run Orion4D_Magnific.exe and click Models to point to your existing model directory. Hover over the count to see missing files. Keep the NVIDIA driver up to date. No separate ComfyUI, Python or .NET installation is needed.
+**GB** — Extract the complete folder to a short writable path. Run Orion4D_Upscaler_Pro.exe and click Models to point to your existing model directory. Hover over the count to see missing files. Keep the NVIDIA driver up to date. No separate ComfyUI, Python or .NET installation is needed.
 
 ## Vérification facultative depuis PowerShell
 
 Depuis le dossier portable, la première commande consigne les chemins .NET dans Data/interface.log. La deuxième vérifie les imports locaux et la bibliothèque. La troisième calcule un vrai rendu SAM + Qwen et écrit les résultats dans check_output. Ferme d’abord les autres moteurs pour libérer la VRAM.
 
 ```powershell
-.\Orion4D_Magnific.exe --diagnostic
+.\Orion4D_Upscaler_Pro.exe --diagnostic
 .\python\python.exe -s -X utf8 -B tests/diagnostic.py
 .\python\python.exe -s -X utf8 -B tests/bench_local.py 1024
 ```
 
-Les sources de l’interface et du moteur sont dans src, Engine et Core. Les licences et notices sont fournies avec les composants, notamment Core/LICENSE, python/LICENSE.txt, les répertoires dist-info de Python, dotnet/LICENSE.txt, dotnet/ThirdPartyNotices.txt et Engine/Orion4d_magnific/LICENSE.
+Les sources de l’interface et du moteur sont dans src, Engine et Core. Les licences et notices sont fournies avec les composants, notamment Core/LICENSE, python/LICENSE.txt, les répertoires dist-info de Python, dotnet/LICENSE.txt, dotnet/ThirdPartyNotices.txt et Engine/Orion4D_Upscaler_Pro/LICENSE.
 
 ## Affiner le masque
 

@@ -20,7 +20,7 @@ def grid(w, h, tile, overlap):
 
 
 class Slice:
-    CATEGORY = "Orion4d_magnific"
+    CATEGORY = "Orion4D_Upscaler_Pro"
     FUNCTION = "run"
     RETURN_TYPES = ("IMAGE","ORION_LAYOUT","INT")
     RETURN_NAMES = ("tiles","layout","tile_seed")
@@ -53,7 +53,7 @@ class Slice:
 
 
 class Color:
-    CATEGORY="Orion4d_magnific"
+    CATEGORY="Orion4D_Upscaler_Pro"
     RETURN_TYPES=("IMAGE",)
     FUNCTION="run"
 
@@ -88,7 +88,7 @@ def ramp(start,end,spans,feather):
 
 
 class Merge:
-    CATEGORY="Orion4d_magnific"
+    CATEGORY="Orion4D_Upscaler_Pro"
     INPUT_IS_LIST=True
     RETURN_TYPES=("IMAGE",)
     FUNCTION="run"
@@ -119,7 +119,7 @@ class Merge:
 
 
 class Protect:
-    CATEGORY="Orion4d_magnific"
+    CATEGORY="Orion4D_Upscaler_Pro"
     RETURN_TYPES=("IMAGE","MASK")
     FUNCTION="run"
 
@@ -212,7 +212,7 @@ def resize(image,w,h):
     return torch.from_numpy(np.array(result))[None].float()/255
 
 class Node:
-    CATEGORY='Orion4d_magnific'
+    CATEGORY='Orion4D_Upscaler_Pro'
     FUNCTION='run'
     RETURN_TYPES=('IMAGE',)
 
